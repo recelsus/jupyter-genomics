@@ -1,0 +1,22 @@
+# docker-compose.yml
+services:
+  notebook:
+    build: .
+    container_name: jupyter-genomics
+    ports:
+      - "8888:8888"
+    env_file:
+      - .env
+    volumes:
+      - ./work:/workspace
+      - ./data:/workspace/data:ro
+    user: "${UID:-1000}:${GID:-1000}"
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --NotebookApp.token=''
+      --NotebookApp.password=''
+    restart: unless-stopped
+
